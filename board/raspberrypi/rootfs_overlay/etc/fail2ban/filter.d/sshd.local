@@ -1,0 +1,9 @@
+# fail2ban filter override for BusyBox syslogd on Buildroot
+#
+# BusyBox syslogd writes the facility.priority field between the host name
+# and the daemon name, which the stock sshd filter does not expect:
+#   Jan  1 00:01:28 buildroot auth.info sshd-session[201]: Failed password for foo from 192.168.1.1 port 55032 ssh2
+# Accept an optional "facility.priority" token after the host name.
+
+[DEFAULT]
+__hostname = \S+(?:\s+\w+\.\w+)?

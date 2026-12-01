@@ -1,0 +1,16 @@
+# /etc/fail2ban/jail.local - SeS lab: protect sshd on the Raspberry Pi
+
+[DEFAULT]
+# Never ban the lab PC (uncomment once you have tested a ban!)
+#ignoreip = 127.0.0.1/8 192.168.11.1
+
+[sshd]
+enabled  = true
+# BusyBox syslogd writes everything to /var/log/messages
+logpath  = /var/log/messages
+# no pyinotify/systemd on the target: poll the log file
+backend  = polling
+maxretry = 3
+findtime = 10m
+bantime  = 10m
+action   = iptables[name=SSH, port=ssh, protocol=tcp]
