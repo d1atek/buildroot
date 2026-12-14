@@ -27,3 +27,7 @@ dtoverlay=miniuart-bt
 
 # enable 64bits support
 arm_64bit=1
+
+# LetsTrust TPM (Infineon SLB 9670/9672) on SPI0, chip select CE1
+dtparam=spi=on
+dtoverlay=tpm-slb9670
